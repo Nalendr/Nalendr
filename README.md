@@ -35,9 +35,16 @@ I am an information technology undergraduate student at Universitas Buana Perjua
   />
 </picture>
 
-<img
-  alt="Isometric contribution calendar"
-  src="https://raw.githubusercontent.com/Nalendr/Nalendr/metrics-output/metrics.plugin.isocalendar.svg"
-  width="100%"
-/>
+<p align="center">
+  <img
+    alt="Isometric contribution calendar"
+    src="https://raw.githubusercontent.com/Nalendr/Nalendr/metrics-output/metrics.plugin.isocalendar.svg"
+    width="49%"
+  />
+  <img
+    alt="Steam metrics"
+    src="https://raw.githubusercontent.com/Nalendr/Nalendr/metrics-output/metrics.plugin.steam.svg"
+    width="49%"
+  />
+</p>
 

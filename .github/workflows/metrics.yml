@@ -1,4 +1,4 @@
-name: Generate isometric calendar metrics
+name: Generate profile metrics
 
 on:
   schedule:
@@ -46,3 +46,18 @@ jobs:
           base: ""
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
+
+      - name: Generate metrics.plugin.steam.svg
+        uses: lowlighter/metrics@latest
+        with:
+          user: ${{ github.repository_owner }}
+          token: ${{ secrets.METRICS_TOKEN }}
+          committer_token: ${{ secrets.GITHUB_TOKEN }}
+          committer_branch: metrics-output
+          output_action: commit
+          filename: metrics.plugin.steam.svg
+          base: ""
+          plugin_steam: yes
+          plugin_steam_token: ${{ secrets.STEAM_TOKEN }}
+          plugin_steam_user: ${{ secrets.STEAM_USER }}
+          plugin_steam_sections: player, most-played, recently-played
