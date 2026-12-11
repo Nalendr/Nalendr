@@ -1,0 +1,48 @@
+name: Generate isometric calendar metrics
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/metrics.yml"
+
+jobs:
+  github-metrics:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Ensure metrics-output branch exists
+        run: |
+          if ! git ls-remote --exit-code --heads origin metrics-output; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git checkout --orphan metrics-output
+            git rm -rf .
+            git commit --allow-empty -m "chore: initialize metrics-output branch"
+            git push origin metrics-output
+          fi
+
+      - name: Generate metrics.plugin.isocalendar.svg
+        uses: lowlighter/metrics@latest
+        with:
+          user: ${{ github.repository_owner }}
+          token: ${{ secrets.METRICS_TOKEN }}
+          committer_token: ${{ secrets.GITHUB_TOKEN }}
+          committer_branch: metrics-output
+          output_action: commit
+          filename: metrics.plugin.isocalendar.svg
+          base: ""
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year

@@ -35,3 +35,9 @@ I am an information technology undergraduate student at Universitas Buana Perjua
   />
 </picture>
 
+<img
+  alt="Isometric contribution calendar"
+  src="https://raw.githubusercontent.com/Nalendr/Nalendr/metrics-output/metrics.plugin.isocalendar.svg"
+  width="100%"
+/>
+
